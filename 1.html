@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>鲜达利超市 | 全国连锁 · 一站式食品采购</title>
+    <!-- 引入Font Awesome 6 (免费图标库，用于购物车、搜索等图标) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f8f9fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        /* 主色调：深蓝 + 暖橙点缀 */
+        :root {
+            --deep-blue: #0b2b40;     /* 沉稳深蓝，近似深海/高级墨蓝 */
+            --warm-orange: #e67e22;   /* 暖橙，食欲醒目 */
+            --orange-light: #f39c12;
+            --gray-bg: #f4f6f9;
+            --card-white: #ffffff;
+            --text-dark: #1e2a36;
+            --text-muted: #4a5b6e;
+            --border-light: #e9ecef;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 容器最大宽度，大屏留白整洁 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========= 头部导航 ========= */
+        .top-bar {
+            background-color: var(--deep-blue);
+            color: white;
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-info span {
+            margin-right: 24px;
+        }
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--warm-orange);
+        }
+        .top-links a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+        .top-links a:hover {
+            color: var(--warm-orange);
+        }
+
+        /* 主头部 (logo, 搜索框, 购物车) */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            gap: 20px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2.4rem;
+            color: var(--warm-orange);
+        }
+        .logo-text h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        /* 搜索框 */
+        .search-wrapper {
+            flex: 1;
+            max-width: 480px;
+            min-width: 200px;
+        }
+        .search-box {
+            display: flex;
+            border: 1px solid var(--border-light);
+            border-radius: 48px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .search-box:hover {
+            border-color: var(--warm-orange);
+            box-shadow: 0 0 0 2px rgba(230,126,34,0.2);
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-box button {
+            background: var(--deep-blue);
+            border: none;
+            color: white;
+            padding: 0 22px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .search-box button:hover {
+            background: var(--warm-orange);
+        }
+        /* 购物车区域 */
+        .cart-icon {
+            background: #f1f3f5;
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--deep-blue);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cart-icon i {
+            font-size: 1.6rem;
+            color: var(--warm-orange);
+        }
+        .cart-icon:hover {
+            background: #e8eaed;
+            transform: scale(1.02);
+        }
+
+        /* ===== 商品分类网格 ===== */
+        .section-title {
+            text-align: center;
+            margin: 56px 0 32px 0;
+        }
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--deep-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: var(--warm-orange);
+            border-radius: 4px;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 28px;
+            margin: 40px 0 20px;
+        }
+        .category-card {
+            background: var(--card-white);
+            border-radius: 28px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+            text-decoration: none;
+            color: var(--text-dark);
+            display: block;
+        }
+        .category-card i {
+            font-size: 2.8rem;
+            color: var(--warm-orange);
+            margin-bottom: 16px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .category-card span {
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: block;
+        }
+        /* 悬浮动画 */
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--warm-orange);
+        }
+        .category-card:hover i {
+            transform: scale(1.1);
+            color: var(--orange-light);
+        }
+
+        /* 全宽仓储横幅 */
+        .warehouse-banner {
+            margin: 60px 0 40px;
+            position: relative;
+            width: 100%;
+            height: 420px;
+            background: linear-gradient(107deg, #0b2b40 0%, #1a4a5f 100%), url('https://placehold.co/1920x600/2c5a6e/white?text=Modern+Warehouse+&+Flagship+Store') no-repeat center center/cover;
+            background-blend-mode: overlay;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        /* 真实图片场景：使用unsplash高质量仓库/超市门头展示图 (符合大型连锁调性) */
+        .warehouse-banner {
+            background-image: linear-gradient(95deg, rgba(11,43,64,0.75), rgba(30,58,70,0.7)), url('https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1600&q=80');
+            background-size: cover;
+            background-position: center 30%;
+        }
+        .banner-text {
+            color: white;
+            max-width: 700px;
+            padding: 20px;
+        }
+        .banner-text h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .banner-text p {
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+        .banner-text p i {
+            margin-right: 8px;
+            color: var(--warm-orange);
+        }
+
+        /* 促销/特色提示区（增加食欲感） */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0 50px;
+        }
+        .feature-item {
+            background: white;
+            border-radius: 40px;
+            padding: 12px 24px;
+            flex: 1;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--warm-orange);
+        }
+        .feature-item i {
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .feature-item span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* 底部区域 */
+        footer {
+            background-color: var(--deep-blue);
+            color: #cddfe7;
+            margin-top: 80px;
+            padding: 48px 0 24px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 36px;
+        }
+        .footer-col {
+            flex: 1;
+            min-width: 180px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .footer-col h4:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--warm-orange);
+        }
+        .footer-col p {
+            margin: 12px 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-col a {
+            color: #cddfe7;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--warm-orange);
+        }
+        .links-list {
+            list-style: none;
+        }
+        .links-list li {
+            margin-bottom: 12px;
+        }
+        .links-list i {
+            width: 24px;
+            color: var(--warm-orange);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 28px;
+            font-size: 0.8rem;
+            color: #9bb7c4;
+        }
+        .food-license {
+            font-size: 0.75rem;
+            margin-top: 16px;
+            letter-spacing: 1px;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 800px) {
+            .header-content {
+                flex-direction: column;
+            }
+            .search-wrapper {
+                max-width: 100%;
+                width: 100%;
+            }
+            .cart-icon {
+                align-self: flex-end;
+            }
+            .categories-grid {
+                gap: 16px;
+            }
+            .warehouse-banner {
+                height: 280px;
+            }
+            .banner-text h3 {
+                font-size: 2rem;
+            }
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部信息栏：体现沉稳和信赖 -->
+<div class="top-bar">
+    <div class="container">
+        <div class="contact-info">
+            <span><i class="fas fa-phone-alt"></i> 全国客服 400-882-6688</span>
+            <span><i class="fas fa-store"></i> 300+ 线下直营门店</span>
+        </div>
+        <div class="top-links">
+            <a href="#">企业团购</a>
+            <a href="#">加盟合作</a>
+            <a href="#">资质证书</a>
+        </div>
+    </div>
+</div>
+
+<!-- 主头部导航 -->
+<div class="main-header">
+    <div class="container header-content">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="logo-text">
+                <h1>鲜达利超市</h1>
+                <p>SINCE 2008 · 新鲜优质 一站购齐</p>
+            </div>
+        </div>
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" placeholder="搜索商品、品牌或菜谱..." id="searchInput">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <span>购物车</span>
+            <span style="background: var(--warm-orange); color:#fff; border-radius: 20px; padding:0 8px; font-size:0.7rem;">0</span>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <!-- 商品分类标题 -->
+        <div class="section-title">
+            <h2>探索美味世界 · 12大品类</h2>
+            <p style="margin-top: 8px; color: var(--text-muted);">新鲜直送 · 产地严选 · 满足全家味蕾</p>
+        </div>
+
+        <!-- 网格分类：12个代表性分类 -->
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- 分类卡片 1-12 模拟丰富内容，每个带图标悬浮动画 -->
+            <a href="#" class="category-card" data-cat="休闲零食">
+                <i class="fas fa-cookie-bite"></i>
+                <span>休闲零食</span>
+            </a>
+            <a href="#" class="category-card" data-cat="生鲜果蔬">
+                <i class="fas fa-apple-alt"></i>
+                <span>生鲜果蔬</span>
+            </a>
+            <a href="#" class="category-card" data-cat="酒水饮料">
+                <i class="fas fa-wine-bottle"></i>
+                <span>酒水饮料</span>
+            </a>
+            <a href="#" class="category-card" data-cat="粮油调味">
+                <i class="fas fa-oil-can"></i>
+                <span>粮油调味</span>
+            </a>
+            <a href="#" class="category-card" data-cat="进口专区">
+                <i class="fas fa-globe-asia"></i>
+                <span>进口专区</span>
+            </a>
+            <a href="#" class="category-card" data-cat="乳品烘焙">
+                <i class="fas fa-cheese"></i>
+                <span>乳品烘焙</span>
+            </a>
+            <a href="#" class="category-card" data-cat="冷冻食品">
+                <i class="fas fa-ice-cream"></i>
+                <span>冷冻食品</span>
+            </a>
+            <a href="#" class="category-card" data-cat="方便速食">
+                <i class="fas fa-ramen-eating"></i>
+                <span>方便速食</span>
+            </a>
+            <a href="#" class="category-card" data-cat="茗茶冲饮">
+                <i class="fas fa-mug-hot"></i>
+                <span>茗茶冲饮</span>
+            </a>
+            <a href="#" class="category-card" data-cat="健康轻食">
+                <i class="fas fa-seedling"></i>
+                <span>健康轻食</span>
+            </a>
+            <a href="#" class="category-card" data-cat="肉类禽蛋">
+                <i class="fas fa-drumstick-bite"></i>
+                <span>肉类禽蛋</span>
+            </a>
+            <a href="#" class="category-card" data-cat="特产干货">
+                <i class="fas fa-leaf"></i>
+                <span>特产干货</span>
+            </a>
+        </div>
+
+        <!-- 特色小模块增加食欲 + 信任感 -->
+        <div class="features">
+            <div class="feature-item"><i class="fas fa-truck-fast"></i> <span>冷链直达 · 全程锁鲜</span></div>
+            <div class="feature-item"><i class="fas fa-award"></i> <span>严选全球产地 · 批批检测</span></div>
+            <div class="feature-item"><i class="fas fa-hand-holding-heart"></i> <span>会员积分 · 无门槛包邮</span></div>
+        </div>
+    </div>
+
+    <!-- 全宽仓储/旗舰店门头图片区，配文字“全国300+门店，一站式采购” -->
+    <div class="warehouse-banner">
+        <div class="banner-text">
+            <h3>全国300+门店 · 一站式采购</h3>
+            <p><i class="fas fa-warehouse"></i> 旗舰级中央配送中心 & 沉浸式购物体验</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 简短门店介绍，增添大型食品店铺气势 -->
+        <div style="margin: 40px 0 20px; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 800px; margin: 0 auto;">从东北黑土地到海南热带果园，从欧洲精品超市到本地老字号…… 鲜达利集全球好物，构建大型食品王国。企业团购专线，享专属折扣与定制配送。</p>
+        </div>
+    </div>
+</main>
+
+<!-- 底部：包含客服电话，食品资质备案号，友情链接 -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>鲜达利超市</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 总部：上海市浦东新区食品大道88号</p>
+                <p><i class="fas fa-phone"></i> 客服电话：400-882-6688</p>
+                <p><i class="fas fa-clock"></i> 服务时间：8:00 - 22:00（全年无休）</p>
+            </div>
+            <div class="footer-col">
+                <h4>关于我们</h4>
+                <ul class="links-list">
+                    <li><i class="fas fa-angle-right"></i> <a href="#">品牌故事</a></li>
+                    <li><i class="fas fa-angle-right"></i> <a href="#">全国门店分布</a></li>
+                    <li><i class="fas fa-angle-right"></i> <a href="#">招商加盟</a></li>
+                    <li><i class="fas fa-angle-right"></i> <a href="#">大宗采购合作</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>友情链接</h4>
+                <ul class="links-list">
+                    <li><i class="fas fa-link"></i> <a href="#">中国食品安全网</a></li>
+                    <li><i class="fas fa-link"></i> <a href="#">国际食品贸易协会</a></li>
+                    <li><i class="fas fa-link"></i> <a href="#">绿色食品认证中心</a></li>
+                    <li><i class="fas fa-link"></i> <a href="#">连锁经营协会</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>资质与安全</h4>
+                <p><i class="fas fa-certificate"></i> 食品经营许可证：JY13100000012345</p>
+                <p><i class="fas fa-shield-alt"></i> 质量管理体系ISO22000认证</p>
+                <p><i class="fas fa-file-alt"></i> 备案号：沪ICP备20030101号-5A</p>
+                <p><i class="fas fa-database"></i> 国家企业信用信息公示系统可查</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 鲜达利大型食品连锁超市 | 新鲜每一程，安心每一餐 | 本网站所售商品均符合国家食品安全标准</p>
+            <p class="food-license">食品资质备案号：SPFA-2025-0288 | 国家市场监督管理总局监制</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 简单的交互提示：点击分类/购物车模拟toast（提升用户体验但不改变核心需求） -->
+<script>
+    // 优雅的提醒功能，演示官网的互动性，不破坏布局核心
+    const cards = document.querySelectorAll('.category-card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault();
+            const categoryName = card.querySelector('span')?.innerText || '该分类';
+            // 制造轻提示，类似消息提醒（食欲感弹窗）
+            alert(`✨ ${categoryName} 品类甄选上新，数千款美味等您来逛！`);
+        });
+    });
+
+    // 购物车点击简单演示
+    const cartBtn = document.getElementById('cartIcon');
+    if(cartBtn) {
+        cartBtn.addEventListener('click', () => {
+            alert('🛒 您的美食购物车暂未登录，登录后可查看已选商品。大宗采购请联系400-882-6688');
+        });
+    }
+
+    // 搜索框模拟搜索功能
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('searchInput');
+    const performSearch = () => {
+        const keyword = searchInput.value.trim();
+        if(keyword === "") {
+            alert("🔍 请输入您想购买的商品关键词，例如：进口巧克力、新鲜牛排");
+        } else {
+            alert(`🔎 正在为您搜索 “${keyword}”，全国仓储配货，请稍后跳转至商品列表页。`);
+        }
+    };
+    if(searchBtn) {
+        searchBtn.addEventListener('click', performSearch);
+    }
+    if(searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') performSearch();
+        });
+    }
+
+    // 顶部联系电话展示/悬浮效果（无需更多）
+    // 增加一点动态悬浮时让分类卡片动画表现更好
+    console.log("鲜达利超市官网已加载 | 全国300+门店 安心选购");
+</script>
+</body>
+</html>
